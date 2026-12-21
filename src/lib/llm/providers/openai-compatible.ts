@@ -12,7 +12,7 @@ import type { LLMProvider, LLMConfig } from "../types";
 // ─────────────────────────────────────────────
 
 const REQUEST_TIMEOUT_MS = 60_000;
-const MAX_RETRIES = 2;
+const MAX_RETRIES = 3;
 const RETRY_BASE_DELAY_MS = 2_000;
 
 function isRetryableStatus(status: number): boolean {
@@ -51,6 +51,8 @@ function sanitizeError(err: unknown): Error {
   return new Error("Something went wrong during analysis. Please try again.");
 }
 
+type CompleteParams = Parameters<LLMProvider["complete"]>[0];
+
 // ─────────────────────────────────────────────
 // Provider implementation
 // ─────────────────────────────────────────────
@@ -63,14 +65,38 @@ export class OpenAICompatibleProvider implements LLMProvider {
     this.config = config;
   }
 
-  async complete(params: {
+  /**
+   * Send the request to the configured model. If it is overloaded or
+   * rate-limited even after retries (common on free tiers), try each
+   * model in LLM_FALLBACK_MODELS in turn before giving up.
+   */
+  async complete(params: CompleteParams): Promise<string> {
+    const models = [this.config.model, ...(this.config.fallbackModels ?? [])];
+    let lastErr: unknown;
+
+    for (let i = 0; i < models.length; i++) {
+      const model = models[i];
+      try {
+        return await this.completeWithModel(model, params);
+      } catch (err) {
+        lastErr = err;
+        const busy =
+          err instanceof Error && /\(status (429|5\d\d)\)/.test(err.message);
+        if (!busy || i === models.length - 1) throw err;
+        console.warn(`[LLM] ${model} unavailable, falling back to ${models[i + 1]}`);
+      }
+    }
+    throw lastErr;
+  }
+
+  private async completeWithModel(model: string, params: {
     systemPrompt: string;
     userPrompt: string;
     temperature?: number;
     maxTokens?: number;
     responseFormat?: { type: "json_object" };
   }): Promise<string> {
-    const { apiUrl, apiKey, model } = this.config;
+    const { apiUrl, apiKey } = this.config;
     const {
       systemPrompt,
       userPrompt,

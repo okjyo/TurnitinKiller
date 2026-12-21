@@ -25,6 +25,8 @@ export interface LLMConfig {
   apiUrl: string;
   apiKey: string;
   model: string;
+  /** Models to try, in order, when the main one is overloaded */
+  fallbackModels?: string[];
 }
 
 /** Input to the analysis pipeline */

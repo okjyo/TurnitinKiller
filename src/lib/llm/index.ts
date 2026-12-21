@@ -20,7 +20,12 @@ function getLLMConfig(): LLMConfig {
     );
   }
 
-  return { apiUrl, apiKey, model };
+  const fallbackModels = (process.env.LLM_FALLBACK_MODELS ?? "")
+    .split(",")
+    .map((m) => m.trim())
+    .filter((m) => m && m !== model);
+
+  return { apiUrl, apiKey, model, fallbackModels };
 }
 
 /**
