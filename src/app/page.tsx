@@ -263,7 +263,10 @@ export default async function HomePage() {
             </span>
             <p className="text-xs text-gray-500">
               A writing coaching tool. Not a plagiarism detector, not an AI
-              checker, not a grade.
+              checker, not a grade.{" "}
+              <Link href="/privacy" className="underline hover:text-brand-700">
+                Privacy
+              </Link>
             </p>
           </div>
         </div>

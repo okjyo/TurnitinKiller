@@ -32,9 +32,14 @@ export async function updateSession(request: NextRequest): Promise<NextResponse>
   );
 
   // Refresh the auth session — this is required for Server Components
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // Wrap in try/catch so a Supabase outage doesn't crash public pages
+  let user = null;
+  try {
+    const result = await supabase.auth.getUser();
+    user = result.data.user;
+  } catch {
+    // Supabase unreachable — user stays null, public pages still render
+  }
 
   // Redirect unauthenticated users away from protected routes and API endpoints
   const protectedPaths = ["/dashboard", "/analyze", "/report", "/api/analyze"];

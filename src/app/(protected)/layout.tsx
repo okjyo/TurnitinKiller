@@ -14,9 +14,15 @@ export default async function ProtectedLayout({
   children: React.ReactNode;
 }) {
   const supabase = await getSupabaseServerClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+
+  let user = null;
+  try {
+    const result = await supabase.auth.getUser();
+    user = result.data.user;
+  } catch {
+    // Supabase unreachable — redirect to login
+    redirect("/login");
+  }
 
   if (!user) {
     redirect("/login");
@@ -51,7 +57,13 @@ export default async function ProtectedLayout({
             >
               New Analysis
             </Link>
-            <span className="ml-auto truncate text-xs text-gray-400">{user.email}</span>
+            <Link
+              href="/privacy"
+              className="text-xs text-gray-400 hover:text-gray-600 ml-auto"
+            >
+              Privacy
+            </Link>
+            <span className="truncate text-xs text-gray-400">{user.email}</span>
           </div>
           {/* Desktop: inline nav links */}
           <div className="hidden items-center gap-5 sm:flex">
@@ -66,6 +78,12 @@ export default async function ProtectedLayout({
               className="text-sm text-gray-600 hover:text-gray-900 transition"
             >
               New Analysis
+            </Link>
+            <Link
+              href="/privacy"
+              className="ml-auto text-xs text-gray-400 hover:text-gray-600 transition"
+            >
+              Privacy
             </Link>
           </div>
         </div>
