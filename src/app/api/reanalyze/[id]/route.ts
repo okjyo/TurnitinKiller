@@ -22,6 +22,7 @@ import { runLLMAnalysis } from "@/lib/analysis/llm-analysis";
 import { mergeFindings } from "@/lib/analysis/merge";
 import { SEVERITY_MAP } from "@/lib/analysis/severity";
 import { checkRateLimit } from "@/lib/rate-limit";
+import { consumeDailyQuota } from "@/lib/quota";
 
 const RATE_LIMIT_MAX = 1;
 const RATE_LIMIT_WINDOW_MS = 10_000;
@@ -97,6 +98,10 @@ export async function POST(
         { status: 409 }
       );
     }
+
+    // ── Daily quota (checked after validation so bad input doesn't use it up) ──
+    const quotaError = await consumeDailyQuota(supabase, "analysis");
+    if (quotaError) return quotaError;
 
     // ── Determine final text ──
     let finalBodyText: string;

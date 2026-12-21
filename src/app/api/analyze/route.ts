@@ -17,6 +17,7 @@ import { mergeFindings } from "@/lib/analysis/merge";
 import { SEVERITY_MAP } from "@/lib/analysis/severity";
 import { MAX_FILE_SIZE_BYTES } from "@/lib/constants";
 import { checkRateLimit } from "@/lib/rate-limit";
+import { consumeDailyQuota } from "@/lib/quota";
 
 // ─────────────────────────────────────────────
 // MIME type allowlist
@@ -195,6 +196,10 @@ export async function POST(request: NextRequest) {
         );
       }
     }
+
+    // ── Daily quota (checked after validation so bad input doesn't use it up) ──
+    const quotaError = await consumeDailyQuota(supabase, "analysis");
+    if (quotaError) return quotaError;
 
     // ── Save the document ───────────────────────
     const { data: document, error: docError } = await supabase

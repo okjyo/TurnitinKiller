@@ -14,6 +14,7 @@ import { getSupabaseServerClient } from "@/lib/supabase/server";
 import { runSimilarityAnalysis } from "@/lib/analysis/similarity";
 import { isSearchConfigured } from "@/lib/search";
 import { checkRateLimit } from "@/lib/rate-limit";
+import { consumeDailyQuota } from "@/lib/quota";
 import type { Finding } from "@/lib/analysis/schema";
 
 // ─────────────────────────────────────────────
@@ -101,6 +102,10 @@ export async function POST(
         { status: 404 }
       );
     }
+
+    // ── Daily quota (checked after validation so bad input doesn't use it up) ──
+    const quotaError = await consumeDailyQuota(supabase, "similarity");
+    if (quotaError) return quotaError;
 
     // ── Run similarity analysis ──
     const result = await runSimilarityAnalysis(document.raw_text, document.id);
