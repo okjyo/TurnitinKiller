@@ -32,10 +32,10 @@ const SIMILARITY_DOT_COLORS: Record<string, string> = {
 
 function DisclaimerBanner() {
   return (
-    <div className="rounded-lg border border-blue-200 bg-blue-50 p-4">
+    <div className="text-sm">
       <div className="flex items-start gap-3">
         <svg
-          className="mt-0.5 h-5 w-5 flex-shrink-0 text-blue-600"
+          className="mt-0.5 h-4 w-4 flex-shrink-0 text-ink/40"
           fill="none"
           viewBox="0 0 24 24"
           strokeWidth={1.5}
@@ -48,10 +48,10 @@ function DisclaimerBanner() {
           />
         </svg>
         <div>
-          <h3 className="text-sm font-semibold text-blue-800">
+          <h3 className="text-sm font-semibold text-ink/80">
             About this check
           </h3>
-          <p className="mt-1 text-sm text-blue-700 leading-relaxed">
+          <p className="mt-1 max-w-prose text-sm leading-relaxed text-ink/60">
             This checks your text against public web content only. It is not
             connected to Turnitin or your university&apos;s plagiarism database,
             and results may differ from your institution&apos;s official check.
@@ -137,14 +137,14 @@ export default function SimilaritySection({
   ).length;
 
   return (
-    <div className="rounded-lg border border-gray-200 bg-white p-6">
+    <section>
       {/* Section header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-3 border-b-2 border-ink pb-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 className="text-lg font-semibold text-gray-900">
-            Originality Check
+          <h2 className="text-lg font-bold tracking-tight text-ink">
+            Originality check
           </h2>
-          <p className="mt-1 text-sm text-gray-600">
+          <p className="mt-0.5 text-sm text-ink/60">
             Check your text against public web content for potential source matches.
           </p>
         </div>
@@ -152,7 +152,7 @@ export default function SimilaritySection({
           <button
             onClick={handleCheck}
             disabled={loading}
-            className="inline-flex items-center gap-2 rounded-md bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700 disabled:opacity-50 disabled:cursor-not-allowed transition"
+            className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-5 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-50 disabled:cursor-not-allowed transition"
           >
             {loading ? (
               <>
@@ -304,6 +304,6 @@ export default function SimilaritySection({
           )}
         </div>
       )}
-    </div>
+    </section>
   );
 }

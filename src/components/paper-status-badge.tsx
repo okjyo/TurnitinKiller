@@ -63,9 +63,9 @@ export default function PaperStatusBadge({ reportId, categories, findingCount, t
   const effectiveTier = allChecked ? "clean" : tier;
 
   const styles: Record<string, { dot: string; badge: string; label: string }> = {
-    address: { dot: "bg-amber-400", badge: "bg-amber-50 text-amber-700", label: `${findingCount} findings` },
-    review:  { dot: "bg-sky-400",   badge: "bg-sky-50 text-sky-700",     label: `${findingCount} findings` },
-    polish:  { dot: "bg-gray-300",  badge: "bg-gray-100 text-gray-600",  label: `${findingCount} findings` },
+    address: { dot: "bg-amber-400", badge: "bg-amber-50 text-amber-700", label: `${findingCount} ${findingCount === 1 ? "note" : "notes"}` },
+    review:  { dot: "bg-sky-400",   badge: "bg-sky-50 text-sky-700",     label: `${findingCount} ${findingCount === 1 ? "note" : "notes"}` },
+    polish:  { dot: "bg-gray-300",  badge: "bg-gray-100 text-gray-600",  label: `${findingCount} ${findingCount === 1 ? "note" : "notes"}` },
     clean:   { dot: "bg-green-400", badge: "bg-green-50 text-green-700", label: findingCount === 0 ? "Ready to submit" : "Checklist complete" },
   };
 

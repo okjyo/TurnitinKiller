@@ -11,7 +11,7 @@ import type { ReportData } from "@/lib/analysis/schema";
 
 export const dynamic = "force-dynamic";
 
-/** Severity tier — matches the report page's "Address first / Worth reviewing / Optional polish" language */
+/** Severity tier — matches the report page's "Fix this first / Worth a look / If you have time" language */
 type SeverityTier = "address" | "review" | "polish" | "clean";
 
 function getReportSummary(reportData: unknown): {
@@ -56,23 +56,20 @@ export default async function DashboardPage() {
 
   return (
     <div>
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-600">
-            Dashboard
-          </p>
-          <h1 className="mt-2 font-serif text-2xl font-bold text-brand-900 sm:text-3xl">
-            My Papers
+          <h1 className="text-3xl font-extrabold tracking-[-0.03em] text-ink sm:text-4xl">
+            Your papers
           </h1>
-          <p className="mt-1 text-sm text-gray-500">
-            Review your past analyses or start a new one.
+          <p className="mt-2 text-[0.95rem] text-ink/60">
+            Open a review to read the notes, or hand in a new draft.
           </p>
         </div>
         <Link
           href="/analyze"
-          className="inline-flex items-center justify-center rounded-md bg-brand-800 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-900 transition"
+          className="inline-flex items-center justify-center rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
         >
-          + New Analysis
+          Review a draft
         </Link>
       </div>
 
@@ -86,19 +83,18 @@ export default async function DashboardPage() {
       ) : documents && documents.length > 0 ? (
         <>
           {/* Severity legend */}
-          <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-500">
-            <span className="font-medium text-gray-600">Status:</span>
+          <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-ink/55">
             <span className="inline-flex items-center gap-1.5">
               <span className="inline-block h-2 w-2 rounded-full bg-amber-400" />
-              Address first
+              Fix this first
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="inline-block h-2 w-2 rounded-full bg-sky-400" />
-              Worth reviewing
+              Worth a look
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="inline-block h-2 w-2 rounded-full bg-gray-300" />
-              Optional polish
+              If you have time
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="inline-block h-2 w-2 rounded-full bg-green-400" />
@@ -107,7 +103,7 @@ export default async function DashboardPage() {
           </div>
 
           {/* Paper cards */}
-          <div className="mt-4 space-y-3">
+          <div className="mt-3 divide-y divide-ink/10 rounded-[3px] bg-paper shadow-[0_1px_0_rgba(23,32,51,0.04),0_18px_40px_-28px_rgba(30,50,104,0.35)]">
             {documents.map((doc) => {
               const status = doc.status as string;
               const reports = doc.reports as unknown;
@@ -124,15 +120,21 @@ export default async function DashboardPage() {
               return (
                 <div
                   key={doc.id}
-                  className="group rounded-lg border border-gray-200 bg-white px-5 py-4 shadow-sm transition hover:border-brand-200 hover:shadow-md"
+                  className="group px-5 py-5 sm:px-7"
                 >
                   <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                     <div className="min-w-0 flex-1">
-                      <h3 className="truncate text-sm font-medium text-gray-900 group-hover:text-brand-800 transition">
-                        {doc.title}
+                      <h3 className="truncate font-serif text-[1.15rem] text-ink">
+                        {status === "completed" ? (
+                          <Link href={`/report/${doc.id}`} className="hover:text-brand-700 hover:underline hover:decoration-brand-300 hover:underline-offset-4">
+                            {doc.title}
+                          </Link>
+                        ) : (
+                          doc.title
+                        )}
                       </h3>
                       <div className="mt-1.5 flex items-center gap-3">
-                        <p className="text-xs text-gray-500">
+                        <p className="text-xs text-ink/50">
                           {new Date(doc.created_at).toLocaleDateString("en-US", {
                             month: "short",
                             day: "numeric",
@@ -167,9 +169,9 @@ export default async function DashboardPage() {
                       {status === "completed" ? (
                         <Link
                           href={`/report/${doc.id}`}
-                          className="rounded-md bg-brand-50 px-3 py-1.5 text-sm font-medium text-brand-700 hover:bg-brand-100 transition"
+                          className="rounded-full border border-brand-200 px-4 py-1.5 text-sm font-medium text-brand-700 transition-colors hover:border-brand-400 hover:bg-brand-50"
                         >
-                          View Report
+                          Read the notes
                         </Link>
                       ) : status === "failed" ? (
                         <RetryAnalysisButton documentId={doc.id} />
@@ -222,17 +224,17 @@ export default async function DashboardPage() {
               />
             </svg>
           </div>
-          <h2 className="mt-4 font-serif text-lg font-bold text-brand-900">
-            No papers yet
+          <h2 className="mt-4 text-lg font-bold tracking-tight text-ink">
+            Nothing reviewed yet
           </h2>
-          <p className="mt-1 text-sm text-gray-500">
-            Upload your first assignment to get personalized coaching feedback.
+          <p className="mt-1 text-sm text-ink/60">
+            Paste or upload a draft and you&rsquo;ll get it back with notes in the margin.
           </p>
           <Link
             href="/analyze"
-            className="mt-6 inline-block rounded-md bg-brand-800 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-900 transition"
+            className="mt-6 inline-block rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-700 transition"
           >
-            Start Your First Analysis
+            Review your first draft
           </Link>
         </div>
       )}

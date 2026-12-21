@@ -20,6 +20,7 @@ interface Props {
   children: ReactNode;
 }
 
+// icon/bgClass/borderClass/textClass are accepted for compatibility but no longer drawn.
 export default function ReportSection({
   title,
   description,
@@ -33,27 +34,23 @@ export default function ReportSection({
   const [expanded, setExpanded] = useState(true);
 
   return (
-    <div className={`rounded-md border ${borderClass} bg-white shadow-sm`}>
-      {/* Section header */}
+    <section>
       <button
         onClick={() => setExpanded(!expanded)}
-        className="flex w-full items-center justify-between px-5 py-4 text-left"
+        aria-expanded={expanded}
+        className="group flex w-full items-end justify-between gap-4 border-b-2 border-ink pb-2 text-left"
       >
-        <div className="flex items-center gap-3">
-          <span
-            className={`flex h-8 w-8 items-center justify-center rounded-md text-xs font-bold ${bgClass} ${textClass}`}
-          >
-            {count}
-          </span>
-          <div>
-            <h3 className="text-sm font-semibold text-gray-900">
-              {icon} {title}
-            </h3>
-            <p className="text-xs text-gray-500">{description}</p>
-          </div>
+        <div>
+          <h3 className="text-lg font-bold tracking-tight text-ink">
+            {title}{" "}
+            <span className="ml-1 font-hand text-lg font-normal text-brand-600">
+              {count} {count === 1 ? "note" : "notes"}
+            </span>
+          </h3>
+          <p className="mt-0.5 text-sm text-ink/60">{description}</p>
         </div>
         <svg
-          className={`h-5 w-5 text-gray-400 transition-transform ${
+          className={`mb-1 h-5 w-5 shrink-0 text-ink/40 transition-transform group-hover:text-ink ${
             expanded ? "rotate-180" : ""
           }`}
           fill="none"
@@ -61,18 +58,11 @@ export default function ReportSection({
           strokeWidth={2}
           stroke="currentColor"
         >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="m19.5 8.25-7.5 7.5-7.5-7.5"
-          />
+          <path strokeLinecap="round" strokeLinejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
         </svg>
       </button>
 
-      {/* Section body */}
-      {expanded && (
-        <div className="border-t border-gray-100 px-5 py-4">{children}</div>
-      )}
-    </div>
+      {expanded && <div className="pt-5">{children}</div>}
+    </section>
   );
 }

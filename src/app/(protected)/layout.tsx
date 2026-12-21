@@ -29,68 +29,34 @@ export default async function ProtectedLayout({
   }
 
   return (
-    <div className="min-h-screen paper-texture">
+    <div className="min-h-screen">
       {/* Navigation */}
-      <nav className="border-b border-brand-100 bg-white/80 backdrop-blur-sm">
-        <div className="mx-auto max-w-5xl px-4 py-3">
-          {/* Top row: app name + logout (always visible) */}
-          <div className="flex items-center justify-between">
-            <Link href="/dashboard" className="font-serif text-base font-bold text-brand-900 sm:text-lg">
-              {APP_NAME}
+      <header className="border-b border-ink/10 bg-desk">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-4 sm:px-6">
+          <Link href="/dashboard" className="flex items-baseline gap-2 text-ink">
+            <span className="font-hand text-xl leading-none text-brand-600">✎</span>
+            <span className="text-[1rem] font-bold tracking-tight">{APP_NAME}</span>
+          </Link>
+          <nav className="order-3 flex w-full items-center gap-5 text-sm font-medium sm:order-none sm:w-auto">
+            <Link href="/dashboard" className="text-ink/70 hover:text-ink">
+              Your papers
             </Link>
-            <div className="flex items-center gap-3">
-              <span className="hidden text-sm text-gray-500 sm:inline">{user.email}</span>
-              <LogoutButton />
-            </div>
-          </div>
-          {/* Bottom row: nav links + email (mobile-friendly) */}
-          <div className="mt-2 flex items-center gap-4 sm:mt-0 sm:hidden">
-            <Link
-              href="/dashboard"
-              className="text-xs font-medium text-gray-600 hover:text-gray-900"
-            >
-              My Papers
+            <Link href="/analyze" className="text-ink/70 hover:text-ink">
+              Review a draft
             </Link>
-            <Link
-              href="/analyze"
-              className="text-xs font-medium text-gray-600 hover:text-gray-900"
-            >
-              New Analysis
-            </Link>
-            <Link
-              href="/privacy"
-              className="text-xs text-gray-400 hover:text-gray-600 ml-auto"
-            >
+          </nav>
+          <div className="ml-auto flex items-center gap-4 text-sm">
+            <span className="hidden max-w-[14rem] truncate text-ink/50 md:inline">{user.email}</span>
+            <Link href="/privacy" className="text-ink/50 hover:text-ink">
               Privacy
             </Link>
-            <span className="truncate text-xs text-gray-400">{user.email}</span>
-          </div>
-          {/* Desktop: inline nav links */}
-          <div className="hidden items-center gap-5 sm:flex">
-            <Link
-              href="/dashboard"
-              className="text-sm text-gray-600 hover:text-gray-900 transition"
-            >
-              My Papers
-            </Link>
-            <Link
-              href="/analyze"
-              className="text-sm text-gray-600 hover:text-gray-900 transition"
-            >
-              New Analysis
-            </Link>
-            <Link
-              href="/privacy"
-              className="ml-auto text-xs text-gray-400 hover:text-gray-600 transition"
-            >
-              Privacy
-            </Link>
+            <LogoutButton />
           </div>
         </div>
-      </nav>
+      </header>
 
       {/* Page content */}
-      <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">{children}</main>
+      <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">{children}</main>
     </div>
   );
 }

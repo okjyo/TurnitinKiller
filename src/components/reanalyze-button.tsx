@@ -95,7 +95,7 @@ export default function ReanalyzeButton({
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
         <button
           onClick={() => setShowConfirm(true)}
-          className="inline-flex items-center justify-center gap-2 rounded-md bg-brand-900 px-4 py-2 text-sm font-medium text-white hover:bg-brand-800 transition"
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
         >
           <svg
             className="h-4 w-4"
@@ -110,7 +110,7 @@ export default function ReanalyzeButton({
               d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182"
             />
           </svg>
-          Re-analyze
+          Review again
         </button>
         <button
           onClick={() => {
@@ -118,7 +118,7 @@ export default function ReanalyzeButton({
             setEditBiblio(bibliographyText);
             setShowEditor(true);
           }}
-          className="inline-flex items-center justify-center gap-2 rounded-md border border-gray-200 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 transition"
+          className="inline-flex items-center justify-center gap-2 rounded-full border border-ink/15 px-4 py-2 text-sm font-medium text-ink/80 transition-colors hover:border-ink/30 hover:text-ink"
         >
           <svg
             className="h-4 w-4"
@@ -133,16 +133,16 @@ export default function ReanalyzeButton({
               d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Z"
             />
           </svg>
-          Edit &amp; Re-analyze
+          Edit and review again
         </button>
       </div>
 
       {/* ── Confirmation dialog (quick re-analyze) ── */}
       {showConfirm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="w-full max-w-md rounded-lg bg-white p-4 shadow-xl sm:p-6">
+          <div className="w-full max-w-md rounded-[4px] bg-paper p-4 shadow-xl sm:p-6">
             <h3 className="text-lg font-semibold text-gray-900">
-              Re-analyze this paper?
+              Review this paper again?
             </h3>
             <p className="mt-2 text-sm text-gray-600">
               This will replace your current report with a new analysis of the
@@ -167,7 +167,7 @@ export default function ReanalyzeButton({
               <button
                 onClick={handleReanalyze}
                 disabled={loading}
-                className="inline-flex items-center gap-2 rounded-md bg-brand-900 px-4 py-2 text-sm font-medium text-white hover:bg-brand-800 transition disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-5 py-2 text-sm font-semibold text-white hover:bg-brand-700 transition disabled:opacity-50"
               >
                 {loading ? (
                   <>
@@ -204,12 +204,12 @@ export default function ReanalyzeButton({
       {/* ── Edit & re-analyze modal ── */}
       {showEditor && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="flex w-full max-w-2xl max-h-[90vh] flex-col rounded-lg bg-white shadow-xl">
+          <div className="flex w-full max-w-2xl max-h-[90vh] flex-col rounded-[4px] bg-paper shadow-xl">
             {/* Header */}
             <div className="flex items-center justify-between border-b px-4 py-3 sm:px-6 sm:py-4">
               <div>
                 <h3 className="text-lg font-semibold text-gray-900">
-                  Edit &amp; Re-analyze
+                  Edit and review again
                 </h3>
                 <p className="mt-0.5 text-sm text-gray-500">
                   Paste your revised paper text below, then re-run analysis.
@@ -287,7 +287,7 @@ export default function ReanalyzeButton({
               <button
                 onClick={handleEditReanalyze}
                 disabled={editLoading || !editText.trim()}
-                className="inline-flex items-center gap-2 rounded-md bg-brand-900 px-4 py-2 text-sm font-medium text-white hover:bg-brand-800 transition disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-5 py-2 text-sm font-semibold text-white hover:bg-brand-700 transition disabled:opacity-50"
               >
                 {editLoading ? (
                   <>
@@ -313,7 +313,7 @@ export default function ReanalyzeButton({
                     Analyzing…
                   </>
                 ) : (
-                  "Save & Re-analyze"
+                  "Save and review again"
                 )}
               </button>
             </div>

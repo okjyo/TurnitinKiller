@@ -28,21 +28,21 @@ const SEVERITY_STYLES: Record<
   high: {
     bg: "bg-amber-50",
     text: "text-amber-800",
-    label: "Address first",
+    label: "Fix this first",
     matterText:
       "This is one of the most important things to address before submission.",
   },
   medium: {
     bg: "bg-sky-50",
     text: "text-sky-800",
-    label: "Worth reviewing",
+    label: "Worth a look",
     matterText:
       "Addressing this will noticeably strengthen your paper.",
   },
   low: {
     bg: "bg-gray-100",
     text: "text-gray-600",
-    label: "Optional polish",
+    label: "If you have time",
     matterText:
       "This is a minor improvement — your paper reads fine without it, but it's worth considering.",
   },
@@ -75,160 +75,85 @@ export default function FindingCard({
   if (dismissed) return null;
 
   return (
-    <div
-      className={`rounded-md border p-4 transition ${
-        reviewed
-          ? "border-gray-100 bg-gray-50/50 opacity-70"
-          : "border-gray-100 bg-gray-50"
+    <article
+      className={`ruled-sheet relative rounded-[3px] py-5 pl-9 pr-5 [--margin:1.5rem] [--rule-color:transparent] sm:pl-12 sm:pr-7 sm:[--margin:2rem] ${
+        reviewed ? "opacity-60" : ""
       }`}
     >
-      {/* Header: expand toggle + actions */}
-      <div className="flex items-start gap-3">
-        <span
-          className={`mt-1.5 h-2 w-2 flex-shrink-0 rounded-full ${dotColor}`}
-        />
-        <div className="flex-1 min-w-0">
-          {/* Clickable header */}
-          <button
-            onClick={() => setExpanded(!expanded)}
-            className="flex w-full items-start justify-between gap-2 text-left"
+      <div className="flex items-start justify-between gap-4">
+        <p className="flex items-center gap-2 font-hand text-[1.05rem] leading-none text-brand-600">
+          <span className={`h-2 w-2 shrink-0 rounded-full ${dotColor}`} aria-hidden />
+          {severity.label}
+        </p>
+        <button
+          onClick={() => setExpanded(!expanded)}
+          aria-expanded={expanded}
+          className="-mr-1 -mt-1 rounded-full p-1 text-ink/40 transition-colors hover:text-ink"
+          title={expanded ? "Collapse note" : "Expand note"}
+        >
+          <svg
+            className={`h-4 w-4 transition-transform ${expanded ? "rotate-180" : ""}`}
+            fill="none"
+            viewBox="0 0 24 24"
+            strokeWidth={2}
+            stroke="currentColor"
           >
-            <blockquote className="border-l-2 border-gray-300 pl-3 text-sm text-gray-700 italic break-words overflow-hidden">
-              &ldquo;{finding.flaggedText}&rdquo;
-            </blockquote>
-            <svg
-              className={`mt-0.5 h-4 w-4 flex-shrink-0 text-gray-400 transition-transform ${
-                expanded ? "rotate-180" : ""
-              }`}
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth={2}
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="m19.5 8.25-7.5 7.5-7.5-7.5"
-              />
-            </svg>
-          </button>
+            <path strokeLinecap="round" strokeLinejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+          </svg>
+          <span className="sr-only">{expanded ? "Collapse note" : "Expand note"}</span>
+        </button>
+      </div>
 
-          {/* Expanded content */}
-          {expanded && (
-            <div className="mt-3 space-y-3">
-              {/* Why we flagged this */}
-              <div>
-                <h4 className="text-xs font-semibold uppercase tracking-wide text-gray-500">
-                  Why we flagged this
-                </h4>
-                <p className="mt-1 text-sm text-gray-700 leading-relaxed">
-                  {finding.issue}
-                </p>
-              </div>
+      {/* The sentence from the paper, as it appears on the page */}
+      <blockquote className="mt-3 break-words font-serif text-[1.05rem] leading-[1.9rem] text-ink">
+        <span className="mark-wavy [--wavy:#8eaef6]">{finding.flaggedText}</span>
+      </blockquote>
 
-              {/* Why this matters */}
-              <div>
-                <h4 className="text-xs font-semibold uppercase tracking-wide text-gray-500">
-                  Why this matters
-                </h4>
-                <p className="mt-1 text-sm text-gray-600 leading-relaxed">
-                  {severity.matterText}
-                </p>
-              </div>
+      {expanded && (
+        <div className="mt-4 space-y-4">
+          <p className="max-w-prose text-[0.95rem] leading-relaxed text-ink/75">{finding.issue}</p>
 
-              {/* Suggested fix */}
-              {finding.suggestedFix && (
-                <div className="rounded-md bg-brand-50 border border-brand-100 p-3">
-                  <h4 className="text-xs font-semibold uppercase tracking-wide text-brand-700">
-                    Suggested fix
-                  </h4>
-                  <p className="mt-1 text-sm text-brand-800 leading-relaxed">
-                    {finding.suggestedFix}
-                  </p>
-                </div>
-              )}
-
-              {/* Metadata row */}
-              <div className="flex flex-wrap items-center gap-2 pt-1">
-                <span
-                  className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${severity.bg} ${severity.text}`}
-                >
-                  {severity.label}
-                </span>
-                <span
-                  className="inline-flex items-center rounded-full bg-gray-50 px-2 py-0.5 text-xs text-gray-500 border border-gray-100"
-                  title={source.title}
-                >
-                  {source.label}
-                </span>
-              </div>
+          {finding.suggestedFix && (
+            <div className="border-l-2 border-brand-400 pl-4">
+              <p className="text-[0.8rem] font-semibold text-brand-700">Try this</p>
+              <p className="mt-1 max-w-prose font-hand text-[1.08rem] leading-[1.6rem] text-brand-700">
+                {finding.suggestedFix}
+              </p>
             </div>
           )}
 
-          {/* Action buttons — always visible */}
-          <div className="mt-3 flex items-center gap-2">
-            {!reviewed ? (
-              <button
-                onClick={onReviewed}
-                className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-green-700 hover:bg-green-50 transition"
-                title="Mark as reviewed"
-              >
-                <svg
-                  className="h-3.5 w-3.5"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  strokeWidth={2}
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="m4.5 12.75 6 6 9-13.5"
-                  />
-                </svg>
-                Mark reviewed
-              </button>
-            ) : (
-              <span className="inline-flex items-center gap-1 rounded-md bg-green-50 px-2 py-1 text-xs font-medium text-green-700">
-                <svg
-                  className="h-3.5 w-3.5"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  strokeWidth={2}
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="m4.5 12.75 6 6 9-13.5"
-                  />
-                </svg>
-                Reviewed
-              </span>
-            )}
-            <button
-              onClick={onDismiss}
-              className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-gray-500 hover:text-red-600 hover:bg-red-50 transition"
-              title="Dismiss this finding"
-            >
-              <svg
-                className="h-3.5 w-3.5"
-                fill="none"
-                viewBox="0 0 24 24"
-                strokeWidth={2}
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M6 18 18 6M6 6l12 12"
-                />
-              </svg>
-              Dismiss
-            </button>
-          </div>
+          <p className="text-xs text-ink/45" title={source.title}>
+            Found by {source.label.toLowerCase()}
+          </p>
         </div>
+      )}
+
+      <div className="mt-4 flex items-center gap-1 border-t border-ink/10 pt-3">
+        {!reviewed ? (
+          <button
+            onClick={onReviewed}
+            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium text-ink/70 transition-colors hover:bg-brand-50 hover:text-brand-700"
+          >
+            <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+            </svg>
+            I&rsquo;ve fixed this
+          </button>
+        ) : (
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 text-xs font-medium text-brand-700">
+            <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+            </svg>
+            Fixed
+          </span>
+        )}
+        <button
+          onClick={onDismiss}
+          className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium text-ink/50 transition-colors hover:bg-desk hover:text-ink"
+        >
+          Not relevant, hide it
+        </button>
       </div>
-    </div>
+    </article>
   );
 }

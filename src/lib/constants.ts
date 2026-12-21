@@ -23,14 +23,14 @@ export const ACCEPTED_FILE_EXTENSIONS = [".txt", ".docx", ".pdf"] as const;
 
 /** Finding category display labels (coaching tone, never accusatory) */
 export const CATEGORY_LABELS: Record<string, string> = {
-  "citation-missing": "Citation Needed",
-  "citation-orphan": "Unmatched Citation",
-  "bibliography-orphan": "Unused Source",
-  "generic-paragraph": "Strengthen This Paragraph",
-  "structural-issue": "Formatting Check",
-  "source-match": "Possible Source Match",
-  "paraphrase-risk": "Paraphrase Risk",
-  "style-inconsistency": "Style Shift",
+  "citation-missing": "Citation needed",
+  "citation-orphan": "Citation with no reference",
+  "bibliography-orphan": "Reference never cited",
+  "generic-paragraph": "Paragraph that needs evidence",
+  "structural-issue": "Formatting",
+  "source-match": "Possible source match",
+  "paraphrase-risk": "Too close to a source",
+  "style-inconsistency": "Change in writing style",
 };
 
 /** Finding category descriptions */

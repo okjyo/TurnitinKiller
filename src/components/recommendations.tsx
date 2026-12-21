@@ -39,7 +39,7 @@ export function Recommendations({
     <section className="mt-8 rounded-lg border border-gray-200 bg-white p-6">
       <div className="flex items-center gap-2 mb-4">
         <span className="text-lg">🎯</span>
-        <h3 className="font-serif text-lg font-bold text-brand-900">
+        <h3 className="font-sans tracking-tight text-lg font-bold text-ink">
           Priority Recommendations
         </h3>
       </div>

@@ -28,7 +28,7 @@ export default function ReportNotFound() {
             />
           </svg>
         </div>
-        <h1 className="font-serif text-xl text-brand-900">Report not found</h1>
+        <h1 className="font-sans tracking-tight text-xl text-ink">Report not found</h1>
         <p className="mt-2 text-sm text-gray-600 max-w-md mx-auto">
           This report doesn&apos;t exist or may still be processing. If you
           recently uploaded a document, check the dashboard for its status.

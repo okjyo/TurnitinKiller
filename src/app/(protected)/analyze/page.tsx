@@ -98,7 +98,7 @@ export default function AnalyzePage() {
     }
 
     setLoading(true);
-    setProgress("Uploading and analyzing your paper...");
+    setProgress("Uploading your draft…");
 
     try {
       const formData = new FormData();
@@ -107,7 +107,7 @@ export default function AnalyzePage() {
       if (bibliographyText) formData.append("bibliographyText", bibliographyText);
       if (file) formData.append("file", file);
 
-      setProgress("Analyzing your paper — this may take a minute...");
+      setProgress("Reading your draft and writing notes. This can take up to a minute.");
 
       const response = await fetch("/api/analyze", {
         method: "POST",
@@ -143,39 +143,13 @@ export default function AnalyzePage() {
     <div>
       {/* ── Page header ────────────────────────────────────── */}
       <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-600">
-          Analysis
-        </p>
-        <h1 className="mt-2 font-serif text-2xl font-bold text-brand-900 sm:text-3xl">
-          New Analysis
+        <h1 className="text-3xl font-extrabold tracking-[-0.03em] text-ink sm:text-4xl">
+          Review a draft
         </h1>
       </div>
 
-      {/* ── 3-step progress indicator ─────────────────────── */}
-      <div className="mt-6 flex items-center gap-3 text-sm text-gray-500">
-        <span className="flex items-center gap-2">
-          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-100 font-serif text-xs font-bold text-brand-700">1</span>
-          <span className="hidden sm:inline">Add your text</span>
-          <span className="sm:hidden">Add text</span>
-        </span>
-        <svg className="h-4 w-4 text-brand-300" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
-        </svg>
-        <span className="flex items-center gap-2">
-          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-100 font-serif text-xs font-bold text-brand-700">2</span>
-          We analyze
-        </span>
-        <svg className="h-4 w-4 text-brand-300" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
-        </svg>
-        <span className="flex items-center gap-2">
-          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-100 font-serif text-xs font-bold text-brand-700">3</span>
-          Get coaching
-        </span>
-      </div>
-
       {/* ── Two-column layout: form + preview ─────────────── */}
-      <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_340px] lg:gap-12">
+      <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_340px] lg:gap-12">
 
         {/* Left column: form */}
         <form onSubmit={handleSubmit} className="space-y-5">
@@ -212,8 +186,8 @@ export default function AnalyzePage() {
 
           {/* Title */}
           <div>
-            <label htmlFor="title" className="block font-serif text-sm font-semibold text-gray-800">
-              Paper Title
+            <label htmlFor="title" className="block font-sans tracking-tight text-sm font-semibold text-gray-800">
+              Paper title
             </label>
             <input
               id="title"
@@ -221,19 +195,19 @@ export default function AnalyzePage() {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Climate Change Policy Analysis — Draft 2"
-              className="mt-1.5 block w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 shadow-sm focus:border-brand-700 focus:outline-none focus:ring-1 focus:ring-brand-700"
+              className="mt-1.5 block w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/25"
             />
           </div>
 
           {/* File upload */}
           <div>
-            <label className="block font-serif text-sm font-semibold text-gray-800">
-              Upload File
+            <label className="block font-sans tracking-tight text-sm font-semibold text-gray-800">
+              Upload a file
             </label>
             <p className="mt-0.5 text-xs text-gray-500">Or paste your text below instead.</p>
             <div className="mt-2">
               {fileName ? (
-                <div className="flex items-center gap-3 rounded-lg border border-brand-200 bg-brand-50 px-4 py-3">
+                <div className="flex items-center gap-3 rounded-[4px] border border-brand-200 bg-paper px-4 py-3">
                   <svg
                     className="h-5 w-5 text-brand-600"
                     fill="none"
@@ -260,10 +234,10 @@ export default function AnalyzePage() {
                 <div
                   role="button"
                   tabIndex={0}
-                  className={`flex cursor-pointer items-center justify-center rounded-xl border-2 border-dashed px-6 py-14 transition ${
+                  className={`flex cursor-pointer items-center justify-center rounded-[4px] border border-dashed px-6 py-8 transition-colors ${
                     dragOver
-                      ? "border-brand-500 bg-brand-100 ring-2 ring-brand-200"
-                      : "border-brand-200 bg-brand-50/70 hover:border-brand-400 hover:bg-brand-50"
+                      ? "border-brand-500 bg-brand-50"
+                      : "border-ink/25 bg-paper/60 hover:border-brand-400 hover:bg-paper"
                   }`}
                   onClick={() => fileInputRef.current?.click()}
                   onKeyDown={(e) => {
@@ -305,10 +279,10 @@ export default function AnalyzePage() {
                   }}
                 >
                   <div className="text-center">
-                    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brand-100">
+                    <div className="mx-auto flex items-center justify-center">
                       <svg
-                        className={`h-7 w-7 transition ${
-                          dragOver ? "text-brand-700" : "text-brand-500"
+                        className={`h-6 w-6 transition-colors ${
+                          dragOver ? "text-brand-700" : "text-ink/40"
                         }`}
                         fill="none"
                         viewBox="0 0 24 24"
@@ -322,7 +296,7 @@ export default function AnalyzePage() {
                         />
                       </svg>
                     </div>
-                    <p className="mt-3 text-sm font-medium text-brand-800">
+                    <p className="mt-2 text-sm font-medium text-ink/80">
                       {dragOver ? "Drop your file here" : (
                         <>
                           Click to upload <span className="font-semibold">.docx</span>,{" "}
@@ -347,16 +321,16 @@ export default function AnalyzePage() {
 
           {/* Paste text */}
           <div>
-            <label htmlFor="rawText" className="block font-serif text-sm font-semibold text-gray-800">
-              Or Paste Your Text
+            <label htmlFor="rawText" className="block font-sans tracking-tight text-sm font-semibold text-gray-800">
+              Or paste your text
             </label>
             <textarea
               id="rawText"
               value={rawText}
               onChange={(e) => handleTextChange(e.target.value)}
               rows={10}
-              placeholder="Paste your assignment text here..."
-              className="mt-1.5 block w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 shadow-sm focus:border-brand-700 focus:outline-none focus:ring-1 focus:ring-brand-700 font-mono text-sm"
+              placeholder="Paste your draft here…"
+              className="ruled-sheet mt-1.5 block w-full resize-y [background-attachment:local] rounded-[3px] border-0 py-[0.35rem] pl-14 pr-4 font-serif text-[1.05rem] leading-8 text-ink [--line:2rem] [--margin:2.5rem] placeholder:text-ink/35 focus:outline-none focus:ring-2 focus:ring-brand-500/30"
             />
           </div>
 
@@ -391,9 +365,9 @@ export default function AnalyzePage() {
           <div>
             <label
               htmlFor="bibliography"
-              className="block font-serif text-sm font-semibold text-gray-800"
+              className="block font-sans tracking-tight text-sm font-semibold text-gray-800"
             >
-              Bibliography / References{" "}
+              Reference list{" "}
               <span className="font-sans font-normal text-gray-400">(optional)</span>
             </label>
             <p className="mt-0.5 text-xs text-gray-500">
@@ -406,7 +380,7 @@ export default function AnalyzePage() {
               onChange={(e) => setBibliographyText(e.target.value)}
               rows={6}
               placeholder="Smith, J. (2024). Title of the article. Journal Name, 12(3), 45-67."
-              className="mt-1.5 block w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 shadow-sm focus:border-brand-700 focus:outline-none focus:ring-1 focus:ring-brand-700 font-mono text-sm"
+              className="mt-1.5 block w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/25 font-serif text-[1.02rem] leading-7"
             />
           </div>
 
@@ -415,16 +389,16 @@ export default function AnalyzePage() {
             <button
               type="button"
               onClick={() => router.back()}
-              className="order-2 rounded-md border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 transition sm:order-1"
+              className="order-2 rounded-full px-4 py-2 text-sm font-medium text-ink/60 transition-colors hover:text-ink sm:order-1"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={loading || inputConflict}
-              className="order-1 rounded-md bg-brand-800 px-6 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-900 disabled:opacity-50 transition sm:order-2"
+              className="order-1 rounded-full bg-brand-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-700 disabled:opacity-50 transition sm:order-2"
             >
-              {loading ? "Analyzing..." : "Analyze My Paper"}
+              {loading ? "Reading your draft…" : "Review my draft"}
             </button>
           </div>
         </form>
@@ -432,7 +406,7 @@ export default function AnalyzePage() {
         {/* Right column: preview example (desktop only) */}
         <aside className="hidden lg:block">
           <div className="sticky top-8">
-            <p className="font-serif text-sm font-semibold text-gray-800">What you&apos;ll get</p>
+            <p className="font-sans tracking-tight text-sm font-semibold text-gray-800">What you&apos;ll get</p>
             <p className="mt-1 text-xs text-gray-500">
               A coaching report like this — with specific findings, explanations, and suggested fixes.
             </p>
@@ -505,7 +479,7 @@ function PreviewFindingCard({
     <div className={`rounded-lg border border-gray-200 bg-white p-4 shadow-sm ${faded ? "opacity-50" : ""}`}>
       <div className="flex items-center gap-2 mb-2.5">
         <span className={`h-2 w-2 rounded-full ${c.dot}`} />
-        <span className={`text-xs font-semibold uppercase tracking-wide ${c.text}`}>
+        <span className={`text-[0.8rem] font-semibold ${c.text}`}>
           {category}
         </span>
       </div>

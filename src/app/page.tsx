@@ -1,424 +1,301 @@
 // ============================================================
-// Landing page — editorial hero + weighted report preview
+// Landing page — "blue pencil, not red pen"
 //
-// Visual direction: academic/editorial, "considered writing tool"
-// not "generic AI startup". Warm cream background, paper texture,
-// forest green accents, serif-heavy typography.
+// The hero is a student's draft paragraph being marked up the way
+// an editor would: circles, carets, wavy underlines and margin
+// notes in blue pencil. The rest of the page stays quiet.
 // ============================================================
 
 import Link from "next/link";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
-import { APP_NAME, APP_TAGLINE } from "@/lib/constants";
+import { APP_NAME } from "@/lib/constants";
+import {
+  Caret,
+  Circled,
+  MarginNote,
+  StruckThrough,
+  Tick,
+  Wavy,
+} from "@/components/pencil-marks";
 
-export default async function HomePage() {
-  const supabase = await getSupabaseServerClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  return (
-    <main className="min-h-screen paper-texture">
-      {/* Nav */}
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
-        <span className="font-serif text-xl font-bold text-brand-900">
-          {APP_NAME}
-        </span>
-        <div className="flex items-center gap-5">
-          {user ? (
-            <Link
-              href="/dashboard"
-              className="rounded-md bg-brand-800 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 transition"
-            >
-              Dashboard
-            </Link>
-          ) : (
-            <>
-              <Link
-                href="/login"
-                className="text-sm font-medium text-brand-700 hover:text-brand-900 transition"
-              >
-                Sign In
-              </Link>
-              <Link
-                href="/signup"
-                className="rounded-md bg-brand-800 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 transition"
-              >
-                Create Account
-              </Link>
-            </>
-          )}
-        </div>
-      </nav>
-
-      {/* ─────────────────────────────────────────────
-          HERO
-          ───────────────────────────────────────────── */}
-      <section className="mx-auto max-w-6xl px-6 pb-24 pt-20 lg:pt-32">
-        <div className="grid items-start gap-16 lg:grid-cols-2 lg:gap-20">
-          {/* Left: editorial copy */}
-          <div className="max-w-xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-600">
-              Writing coach
-            </p>
-            <h1 className="mt-4 font-serif text-4xl font-bold leading-[1.1] tracking-tight text-brand-900 sm:text-5xl lg:text-[3.5rem]">
-              Know your writing
-              <br />
-              is truly yours.
-            </h1>
-            <p className="mt-7 text-lg leading-relaxed text-gray-600">
-              {APP_TAGLINE}. Upload your draft and get specific, actionable
-              coaching on citations, source use, and argument strength.
-            </p>
-
-            <div className="mt-11 flex items-center gap-4">
-              {user ? (
-                <Link
-                  href="/dashboard"
-                  className="rounded-md bg-brand-800 px-6 py-3 text-sm font-semibold text-white shadow-md shadow-brand-900/20 hover:bg-brand-700 transition"
-                >
-                  Go to Dashboard
-                </Link>
-              ) : (
-                <>
-                  <Link
-                    href="/signup"
-                    className="rounded-md bg-brand-800 px-6 py-3 text-sm font-semibold text-white shadow-md shadow-brand-900/20 hover:bg-brand-700 transition"
-                  >
-                    Get Started Free
-                  </Link>
-                  <Link
-                    href="/login"
-                    className="text-sm font-medium text-brand-700 hover:text-brand-900 transition"
-                  >
-                    Already have an account?
-                  </Link>
-                </>
-              )}
-            </div>
-
-            {/* Editorial trust signals */}
-            <div className="mt-14 flex items-center gap-6 border-t border-brand-100 pt-7">
-              <div>
-                <p className="font-serif text-lg font-bold text-brand-800">No&nbsp;AI&nbsp;scores</p>
-                <p className="text-xs text-gray-500">We coach, not judge</p>
-              </div>
-              <div className="h-8 w-px bg-brand-100" />
-              <div>
-                <p className="font-serif text-lg font-bold text-brand-800">3-phase&nbsp;analysis</p>
-                <p className="text-xs text-gray-500">Pattern + writing + merge</p>
-              </div>
-              <div className="h-8 w-px bg-brand-100" />
-              <div>
-                <p className="font-serif text-lg font-bold text-brand-800">Private</p>
-                <p className="text-xs text-gray-500">Your drafts stay yours</p>
-              </div>
-            </div>
-
-            {/* Core positioning line — do not soften */}
-            <p className="mt-10 text-base text-gray-500 italic">
-              Not a score. Not a percentage. Just clear guidance on what to fix
-              and how.
-            </p>
-          </div>
-
-          {/* Right: weighted mock report card */}
-          <div className="hidden lg:block">
-            <MockReportCard />
-          </div>
-        </div>
-      </section>
-
-      {/* ─────────────────────────────────────────────
-          HOW IT WORKS
-          ───────────────────────────────────────────── */}
-      <section className="border-t border-brand-100 bg-white/60">
-        <div className="mx-auto max-w-6xl px-6 py-24 lg:py-32">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-600">
-              How it works
-            </p>
-            <h2 className="mt-3 font-serif text-3xl font-bold tracking-tight text-brand-900 sm:text-4xl">
-              Three checks, one clear report.
-            </h2>
-          </div>
-
-          <div className="mt-16 grid gap-12 lg:grid-cols-3 lg:gap-16">
-            {/* Step 1 */}
-            <div className="flex flex-col">
-              <span className="font-serif text-5xl font-bold text-brand-200">1</span>
-              <h3 className="mt-4 font-serif text-xl font-bold text-brand-900">
-                Deterministic Citation Check
-              </h3>
-              <p className="mt-3 text-base leading-relaxed text-gray-600">
-                Exact-match citation and bibliography cross-referencing. Finds
-                orphaned references, unmatched citations, and missing source
-                lists — zero guesswork, pure pattern matching.
-              </p>
-            </div>
-
-            {/* Step 2 */}
-            <div className="flex flex-col">
-              <span className="font-serif text-5xl font-bold text-brand-200">2</span>
-              <h3 className="mt-4 font-serif text-xl font-bold text-brand-900">
-                AI Writing Analysis
-              </h3>
-              <p className="mt-3 text-base leading-relaxed text-gray-600">
-                Flags generic phrasing, unsupported claims, and paraphrase
-                risk with plain-language reasoning. Every finding explains
-                <em> why</em> it matters, not just <em>what</em> to fix.
-              </p>
-            </div>
-
-            {/* Step 3 */}
-            <div className="flex flex-col">
-              <span className="font-serif text-5xl font-bold text-brand-200">3</span>
-              <h3 className="mt-4 font-serif text-xl font-bold text-brand-900">
-                Coaching Report
-              </h3>
-              <p className="mt-3 text-base leading-relaxed text-gray-600">
-                Every finding comes with a specific suggested fix — add a
-                citation, rewrite in your own words, strengthen with evidence.
-                Never a score. Never a grade.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ─────────────────────────────────────────────
-          FEATURE COMPARISON
-          ───────────────────────────────────────────── */}
-      <section className="border-t border-brand-100">
-        <div className="mx-auto max-w-4xl px-6 py-24 lg:py-32">
-          <div className="text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-600">
-              What makes us different
-            </p>
-            <h2 className="mt-3 font-serif text-3xl font-bold tracking-tight text-brand-900 sm:text-4xl">
-              Built to help you write better,<br className="hidden sm:block" />
-              not just to catch you.
-            </h2>
-          </div>
-
-          <div className="mt-16 overflow-hidden rounded-lg border border-gray-200">
-            {/* Table header */}
-            <div className="grid grid-cols-3 bg-gray-50 border-b border-gray-200">
-              <div className="px-6 py-4" />
-              <div className="border-l border-gray-200 px-6 py-4 text-center">
-                <span className="font-serif text-base font-bold text-brand-900">
-                  {APP_NAME}
-                </span>
-              </div>
-              <div className="border-l border-gray-200 px-6 py-4 text-center">
-                <span className="text-base font-medium text-gray-500">
-                  Typical AI Detector
-                </span>
-              </div>
-            </div>
-
-            {/* Rows */}
-            <ComparisonRow
-              feature="Links to the actual source found"
-              us={true}
-              them={false}
-              description="We show the URL we found, so you can verify it yourself."
-            />
-            <ComparisonRow
-              feature="No score to obsess over"
-              us={true}
-              them={false}
-              description="Just clear findings with explanations and fixes."
-            />
-            <ComparisonRow
-              feature="Built to strengthen your argument"
-              us={true}
-              them={false}
-              description="Every finding comes with a suggested fix, not just a flag."
-            />
-            <ComparisonRow
-              feature="Honest about its own limits"
-              us={true}
-              them={false}
-              description="Our disclaimer is always visible, not buried in a tooltip."
-            />
-            <ComparisonRow
-              feature="Shows exact sentences with reasoning"
-              us={true}
-              them={true}
-              description="Both surface the text — but we explain why it matters."
-              last
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* ─────────────────────────────────────────────
-          FOOTER
-          ───────────────────────────────────────────── */}
-      <footer className="border-t border-brand-100 bg-white/60">
-        <div className="mx-auto max-w-6xl px-6 py-12">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-            <span className="font-serif text-sm font-bold text-brand-800">
-              {APP_NAME}
-            </span>
-            <p className="text-xs text-gray-500">
-              A writing coaching tool. Not a plagiarism detector, not an AI
-              checker, not a grade.{" "}
-              <Link href="/privacy" className="underline hover:text-brand-700">
-                Privacy
-              </Link>
-            </p>
-          </div>
-        </div>
-      </footer>
-    </main>
-  );
+async function getSignedIn(): Promise<boolean> {
+  try {
+    const supabase = await getSupabaseServerClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    return Boolean(user);
+  } catch {
+    return false;
+  }
 }
 
-// ─────────────────────────────────────────────
-// Comparison row component
-// ─────────────────────────────────────────────
-
-function ComparisonRow({
-  feature,
-  us,
-  them,
-  description,
-  last = false,
+// One row of the draft: the sentence on the left, its note in the margin.
+function DraftLine({
+  children,
+  note,
 }: {
-  feature: string;
-  us: boolean;
-  them: boolean;
-  description: string;
-  last?: boolean;
+  children: React.ReactNode;
+  note?: React.ReactNode;
 }) {
   return (
-    <div
-      className={`grid grid-cols-3 ${last ? "" : "border-b border-gray-100"}`}
-    >
-      <div className="px-6 py-5">
-        <p className="text-sm font-medium text-gray-900">{feature}</p>
-        <p className="mt-1 text-xs text-gray-500">{description}</p>
-      </div>
-      <div className="border-l border-gray-100 px-6 py-5 flex items-center justify-center">
-        {us ? (
-          <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-brand-100 text-brand-700">
-            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" />
-            </svg>
-          </span>
-        ) : (
-          <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-red-50 text-red-400">
-            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
-            </svg>
-          </span>
-        )}
-      </div>
-      <div className="border-l border-gray-100 px-6 py-5 flex items-center justify-center">
-        {them ? (
-          <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-gray-100 text-gray-500">
-            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" />
-            </svg>
-          </span>
-        ) : (
-          <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-red-50 text-red-400">
-            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
-            </svg>
-          </span>
-        )}
+    <div className="grid gap-x-6 md:min-h-[4rem] md:grid-cols-[minmax(0,1fr)_10.5rem]">
+      <p className="font-serif text-[1.05rem] leading-[2rem] text-ink">{children}</p>
+      <div className="pb-8 md:relative md:pb-0">
+        <div className="md:absolute md:inset-x-0 md:top-[0.35rem]">{note}</div>
       </div>
     </div>
   );
 }
 
-// ─────────────────────────────────────────────
-// Mock report card — elevated, editorial feel
-// ─────────────────────────────────────────────
+const CHECKS = [
+  {
+    mark: <Caret />,
+    title: "A fact with no source",
+    body: "Numbers, dates and findings that a reader would want to look up. You get told where the citation goes and what kind of source fits.",
+  },
+  {
+    mark: (
+      <span className="font-serif text-lg">
+        <Circled>&ldquo;Studies show&rdquo;</Circled>
+      </span>
+    ),
+    title: "A claim that leans on nobody",
+    body: "Phrases like “experts agree” or “research proves” that promise evidence without naming it.",
+  },
+  {
+    mark: (
+      <span className="font-serif text-lg">
+        <Wavy>close wording</Wavy>
+      </span>
+    ),
+    title: "Wording that sits too close to a source",
+    body: "Sentences that follow the original’s phrasing. The note explains how to restate the idea in your own words and still credit it.",
+  },
+  {
+    mark: <span className="font-hand text-2xl leading-none text-brand-600">[ ? ]</span>,
+    title: "References that don’t line up",
+    body: "In-text citations missing from your reference list, and entries in the list you never cite. Checked exactly, not guessed.",
+  },
+];
 
-function MockReportCard() {
+const STEPS = [
+  {
+    title: "Hand in the draft",
+    body: "Paste your text or upload a .docx, .pdf or .txt. Add your reference list if it’s separate.",
+  },
+  {
+    title: "Read the margin",
+    body: "Each note quotes the sentence, says what a reader would question, and suggests a fix.",
+  },
+  {
+    title: "Revise and check again",
+    body: "Edit the text in place and run it again until the margin is quiet.",
+  },
+];
+
+export default async function HomePage() {
+  const signedIn = await getSignedIn();
+
   return (
-    <div className="relative">
-      {/* Subtle shadow layer for depth */}
-      <div className="absolute -inset-1 rounded-lg bg-brand-900/5 blur-sm" />
-
-      <div className="relative rounded-lg border border-gray-200 bg-white shadow-xl shadow-brand-900/10 overflow-hidden">
-        {/* Green accent strip at top */}
-        <div className="h-1 bg-gradient-to-r from-brand-600 via-brand-500 to-brand-400" />
-
-        {/* Card header */}
-        <div className="border-b border-gray-100 px-5 py-3">
-          <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-amber-400" />
-            <span className="text-xs font-semibold uppercase tracking-wide text-gray-500">
-              Citation Needed
-            </span>
-            <span className="ml-auto rounded bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700">
-              3 findings
-            </span>
-          </div>
-        </div>
-
-        {/* Finding 1 */}
-        <div className="border-b border-gray-50 px-5 py-4">
-          <blockquote className="border-l-2 border-brand-200 pl-3 text-sm italic text-gray-600">
-            &ldquo;Renewable energy adoption has increased by 40% globally since
-            2015.&rdquo;
-          </blockquote>
-          <p className="mt-2 text-sm text-gray-700">
-            This is a specific statistic that would benefit from a supporting
-            citation. Where did this number come from?
-          </p>
-          <div className="mt-3 rounded bg-brand-50 px-3 py-2 text-sm text-brand-800">
-            <span className="font-medium">Suggestion:</span> Add a citation after
-            the claim, e.g. (IRENA, 2023), and include the full source in your
-            reference list.
-          </div>
-        </div>
-
-        {/* Finding 2 */}
-        <div className="border-b border-gray-50 px-5 py-4">
-          <blockquote className="border-l-2 border-brand-200 pl-3 text-sm italic text-gray-600">
-            &ldquo;Studies show that remote work improves productivity across most
-            industries.&rdquo;
-          </blockquote>
-          <p className="mt-2 text-sm text-gray-700">
-            &ldquo;Studies show&rdquo; implies evidence — which studies? Name them
-            so your reader can verify the claim.
-          </p>
-          <div className="mt-3 flex items-center gap-1.5">
-            <span className="text-xs font-medium text-brand-700">
-              Show suggestion
-            </span>
-            <svg
-              className="h-3 w-3 text-brand-600"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth={2}
-              stroke="currentColor"
+    <div className="min-h-screen bg-desk">
+      {/* ── Header ───────────────────────────── */}
+      <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
+        <Link href="/" className="flex items-baseline gap-2 text-ink">
+          <span className="font-hand text-2xl leading-none text-brand-600">✎</span>
+          <span className="whitespace-nowrap text-[1.05rem] font-bold tracking-tight">{APP_NAME}</span>
+        </Link>
+        <nav className="flex items-center gap-1 text-sm font-medium">
+          {signedIn ? (
+            <Link
+              href="/dashboard"
+              className="whitespace-nowrap rounded-full bg-ink px-4 py-2 text-white transition-colors hover:bg-brand-800"
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="m8.25 4.5 7.5 7.5-7.5 7.5"
-              />
-            </svg>
-          </div>
-        </div>
+              Go to your papers
+            </Link>
+          ) : (
+            <>
+              <Link href="/login" className="hidden whitespace-nowrap rounded-full px-4 py-2 text-ink/80 hover:text-ink sm:inline-block">
+                Sign in
+              </Link>
+              <Link
+                href="/signup"
+                className="whitespace-nowrap rounded-full bg-ink px-4 py-2 text-white transition-colors hover:bg-brand-800"
+              >
+                Start a review
+              </Link>
+            </>
+          )}
+        </nav>
+      </header>
 
-        {/* Finding 3 — faded teaser */}
-        <div className="px-5 py-4 opacity-50">
-          <blockquote className="border-l-2 border-brand-200 pl-3 text-sm italic text-gray-600">
-            &ldquo;This trend is expected to continue as organizations
-            increasingly&hellip;&rdquo;
-          </blockquote>
-          <p className="mt-2 text-sm text-gray-500">
-            Consider adding specific evidence&hellip;
-          </p>
-        </div>
-      </div>
+      <main>
+        {/* ── Hero ───────────────────────────── */}
+        <section className="mx-auto grid max-w-6xl gap-12 px-5 pb-20 pt-10 sm:px-8 lg:pt-16 xl:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] xl:gap-14">
+          <div className="xl:pt-10">
+            <h1 className="text-[clamp(2.75rem,5.6vw,4.6rem)] font-extrabold leading-[0.95] tracking-[-0.035em] text-ink">
+              Blue pencil,
+              <br />
+              not red pen.
+            </h1>
+            <p className="mt-7 max-w-md text-lg leading-relaxed text-ink/75">
+              Get your draft back with notes in the margin: where a source is
+              missing, where a claim needs evidence, and where your wording
+              sits too close to someone else&rsquo;s. Fix it before anyone
+              grades it.
+            </p>
+            <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <Link
+                href={signedIn ? "/analyze" : "/signup"}
+                className="rounded-full bg-brand-600 px-6 py-3 text-[0.95rem] font-semibold text-white transition-colors hover:bg-brand-700"
+              >
+                Review a draft, free
+              </Link>
+              {!signedIn && (
+                <Link href="/login" className="text-[0.95rem] font-medium text-ink/70 underline-offset-4 hover:text-ink hover:underline">
+                  I already have an account
+                </Link>
+              )}
+            </div>
+          </div>
+
+          {/* The marked-up draft */}
+          <figure className="relative mx-auto w-full max-w-[44rem] xl:max-w-none">
+            <div className="ruled-sheet relative -rotate-[0.6deg] rounded-[3px] pb-8 pl-10 pr-5 pt-8 [--margin:1.75rem] sm:pl-16 sm:pr-8 sm:[--margin:3.25rem]">
+              <div className="flex h-8 items-end justify-between gap-4 pb-1">
+                <span className="font-serif text-sm italic text-ink/55">
+                  ENV 210 &middot; Draft 2
+                </span>
+                <span className="font-hand text-sm text-brand-600/80">reviewed</span>
+              </div>
+
+              <DraftLine
+                note={
+                  <MarginNote delay={0.95}>
+                    Source? This needs one &mdash; try IRENA&rsquo;s 2023 report.
+                  </MarginNote>
+                }
+              >
+                Renewable energy adoption has grown by 40% worldwide since
+                2015.
+                <Caret delay={0.6} />
+              </DraftLine>
+
+              <DraftLine
+                note={
+                  <MarginNote delay={2.1}>Which studies? Name one or two.</MarginNote>
+                }
+              >
+                <Circled delay={1.75}>Studies show</Circled> that solar is now the
+                cheapest electricity ever produced.
+              </DraftLine>
+
+              <DraftLine
+                note={
+                  <MarginNote delay={3.2}>
+                    Very close to Lazard (2023). Say it your way, then cite.
+                  </MarginNote>
+                }
+              >
+                <Wavy delay={2.8}>
+                  The levelized cost of utility-scale solar fell by 83% over the
+                  decade, making it competitive with new gas plants in most
+                  markets.
+                </Wavy>
+              </DraftLine>
+
+              <DraftLine
+                note={
+                  <span className="flex items-start gap-2">
+                    <Tick delay={4.1} className="mt-1 h-4 w-5 shrink-0" />
+                    <MarginNote delay={4.4}>Strong point. Keep this.</MarginNote>
+                  </span>
+                }
+              >
+                Cheaper power alone will not cut emissions unless grids can store
+                it for the hours when the sun is down.
+              </DraftLine>
+            </div>
+            <figcaption className="mt-5 pl-1 text-sm text-ink/55">
+              A real kind of review, on a sample paragraph. Every note says what
+              to change.
+            </figcaption>
+          </figure>
+        </section>
+
+        {/* ── What it looks for ───────────────── */}
+        <section className="border-t border-ink/10 bg-paper">
+          <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-10">
+            <div>
+              <h2 className="text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl">
+                What gets a mark
+              </h2>
+              <p className="mt-4 max-w-sm text-ink/70">
+                The same things a careful teacher circles. Each mark comes with
+                the reason and a fix you can make in a minute.
+              </p>
+            </div>
+            <dl className="divide-y divide-ink/10 border-y border-ink/10">
+              {CHECKS.map((c) => (
+                <div key={c.title} className="grid gap-3 py-7 sm:grid-cols-[9.5rem_1fr] sm:gap-8">
+                  <dt className="flex items-center text-brand-600 sm:justify-center">
+                    <span className="inline-flex h-10 items-center">{c.mark}</span>
+                  </dt>
+                  <dd>
+                    <p className="font-semibold text-ink">{c.title}</p>
+                    <p className="mt-1.5 max-w-prose leading-relaxed text-ink/70">{c.body}</p>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        {/* ── How a review goes ───────────────── */}
+        <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
+          <h2 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+            How a review goes
+          </h2>
+          <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
+            {STEPS.map((s, i) => (
+              <li key={s.title} className="border-t-2 border-ink pt-5">
+                <span className="font-hand text-3xl leading-none text-brand-600">{i + 1}.</span>
+                <p className="mt-3 text-lg font-semibold text-ink">{s.title}</p>
+                <p className="mt-2 leading-relaxed text-ink/70">{s.body}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {/* ── What you won't get ──────────────── */}
+        <section className="bg-ink text-white">
+          <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
+            <p className="text-[clamp(1.75rem,4vw,3rem)] font-bold leading-[1.15] tracking-tight">
+              No <StruckThrough color="#8eaef6">similarity score</StruckThrough>. No{" "}
+              <StruckThrough color="#8eaef6">&ldquo;AI-written&rdquo; verdict</StruckThrough>. No{" "}
+              <StruckThrough color="#8eaef6">grade</StruckThrough>.
+            </p>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/70">
+              A percentage can&rsquo;t tell you what to change. Notes can. This
+              is a coaching tool, it can miss things, and it never decides
+              whether your work is honest. You do.
+            </p>
+            <Link
+              href={signedIn ? "/analyze" : "/signup"}
+              className="mt-10 inline-block rounded-full bg-white px-6 py-3 text-[0.95rem] font-semibold text-ink transition-colors hover:bg-brand-100"
+            >
+              Review a draft, free
+            </Link>
+          </div>
+        </section>
+      </main>
+
+      <footer className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-8 text-sm text-ink/60 sm:px-8">
+        <span>{APP_NAME}. A student project for better drafts.</span>
+        <Link href="/privacy" className="hover:text-ink">
+          Privacy
+        </Link>
+      </footer>
     </div>
   );
 }

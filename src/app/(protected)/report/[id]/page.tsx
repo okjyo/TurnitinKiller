@@ -66,14 +66,12 @@ export default async function ReportPage({ params }: Props) {
   return (
     <>
       {/* Header */}
-      <div className="mb-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-600">
-          Originality report
-        </p>
-        <h1 className="mt-2 font-serif text-2xl font-bold text-brand-900 sm:text-3xl">
+      <div className="mb-10">
+        <h1 className="font-serif text-3xl leading-tight text-ink sm:text-4xl">
           {document.title}
         </h1>
-        <p className="text-sm text-gray-500">
+        <p className="mt-2 text-sm text-ink/55">
+          Reviewed{" "}
           {new Date(document.created_at).toLocaleDateString("en-US", {
             year: "numeric",
             month: "long",

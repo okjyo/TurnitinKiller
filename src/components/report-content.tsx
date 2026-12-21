@@ -23,12 +23,13 @@ import ReanalyzeButton from "@/components/reanalyze-button";
 import SimilaritySection from "@/components/similarity-section";
 import { Recommendations } from "@/components/recommendations";
 import Link from "next/link";
+import { Tick } from "@/components/pencil-marks";
 
 // ── colours per severity (used for top-level summary badges) ───
 const SEVERITY_BADGE: Record<Severity, { bg: string; text: string; label: string }> = {
-  high: { bg: "bg-amber-50 text-amber-800 border-amber-200", text: "", label: "Address first" },
-  medium: { bg: "bg-sky-50 text-sky-800 border-sky-200", text: "", label: "Worth reviewing" },
-  low: { bg: "bg-gray-100 text-gray-600 border-gray-200", text: "", label: "Optional polish" },
+  high: { bg: "border-ink/15 text-ink", text: "", label: "Fix this first" },
+  medium: { bg: "border-ink/15 text-ink/75", text: "", label: "Worth a look" },
+  low: { bg: "border-ink/15 text-ink/55", text: "", label: "If you have time" },
 };
 
 const DOT_COLORS: Record<Severity, string> = {
@@ -77,9 +78,9 @@ function ReadinessBanner({ level }: { level: "ready" | "review" | "issues" }) {
   };
   const c = configs[level];
   return (
-    <div className={`rounded-lg border p-4 ${c.bg}`}>
-      <h2 className={`text-base font-semibold ${c.text}`}>{c.heading}</h2>
-      <p className={`mt-1 text-sm ${c.text} opacity-80`}>{c.detail}</p>
+    <div>
+      <h2 className="text-xl font-bold tracking-tight text-ink">{c.heading}</h2>
+      <p className="mt-1 text-[0.95rem] text-ink/65">{c.detail}</p>
     </div>
   );
 }
@@ -88,25 +89,17 @@ function ReadinessBanner({ level }: { level: "ready" | "review" | "issues" }) {
 function PositiveObservations({ items }: { items: string[] }) {
   if (items.length === 0) return null;
   return (
-    <div className="rounded-lg border border-green-200 bg-green-50 p-4">
-      <h3 className="text-sm font-semibold text-green-800">What you did well</h3>
-      <ul className="mt-2 space-y-1.5">
+    <section>
+      <h3 className="text-[0.8rem] font-semibold text-brand-700">What&rsquo;s working</h3>
+      <ul className="mt-2 space-y-2">
         {items.map((item, i) => (
-          <li key={i} className="flex items-start gap-2 text-sm text-green-700">
-            <svg
-              className="mt-0.5 h-4 w-4 flex-shrink-0 text-green-600"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth={2}
-              stroke="currentColor"
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" />
-            </svg>
+          <li key={i} className="flex items-start gap-3 text-[0.95rem] text-ink/80">
+            <Tick className="mt-1 h-3.5 w-4 shrink-0" />
             {item}
           </li>
         ))}
       </ul>
-    </div>
+    </section>
   );
 }
 
@@ -121,9 +114,9 @@ function SubmissionChecklist({
   onToggle: (i: number) => void;
 }) {
   return (
-    <div className="rounded-lg border border-gray-200 bg-white p-4">
-      <h3 className="text-sm font-semibold text-gray-800">Final checklist</h3>
-      <ul className="mt-3 space-y-2">
+    <section>
+      <h3 className="border-b-2 border-ink pb-2 text-lg font-bold tracking-tight text-ink">Before you submit</h3>
+      <ul className="mt-4 space-y-3">
         {items.map((item, i) => (
           <li key={i}>
             <label className="flex items-start gap-3 cursor-pointer group">
@@ -134,10 +127,10 @@ function SubmissionChecklist({
                 className="mt-0.5 h-4 w-4 rounded border-gray-300 text-brand-600 focus:ring-brand-500"
               />
               <span
-                className={`text-sm ${
+                className={`text-[0.95rem] ${
                   checked[i]
-                    ? "text-gray-400 line-through"
-                    : "text-gray-700 group-hover:text-gray-900"
+                    ? "text-ink/40 line-through decoration-brand-400"
+                    : "text-ink/80 group-hover:text-ink"
                 }`}
               >
                 {item}
@@ -146,7 +139,7 @@ function SubmissionChecklist({
           </li>
         ))}
       </ul>
-    </div>
+    </section>
   );
 }
 
@@ -239,15 +232,15 @@ export default function ReportContent({
   const totalDismissed = findings.length - activeFindings.length;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-10">
       {/* ── Submission readiness ─────────────────────────────────── */}
       <ReadinessBanner level={readiness} />
 
       {/* ── Overall summary ──────────────────────────────────────── */}
-      <div className="rounded-lg border border-gray-100 bg-gray-50 p-4">
-        <h3 className="text-sm font-semibold text-gray-800">Summary</h3>
-        <p className="mt-1 text-sm text-gray-600 leading-relaxed">{summary}</p>
-      </div>
+      <section className="border-l-2 border-brand-400 pl-5">
+        <h2 className="font-hand text-lg leading-none text-brand-600">Overall</h2>
+        <p className="mt-2 max-w-prose font-serif text-[1.12rem] leading-8 text-ink/85">{summary}</p>
+      </section>
 
       {/* ── Severity quick-reference ─────────────────────────────── */}
       <div className="flex flex-wrap gap-2">
@@ -257,7 +250,7 @@ export default function ReportContent({
           return count > 0 ? (
             <span
               key={sev}
-              className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${badge.bg}`}
+              className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium ${badge.bg}`}
             >
               {count} {badge.label}
             </span>
@@ -296,7 +289,7 @@ export default function ReportContent({
           </p>
         </div>
       ) : (
-      <div className="space-y-4">
+      <div className="space-y-12">
         {(
           [
             "citation-missing",
@@ -369,7 +362,7 @@ export default function ReportContent({
       />
 
       {/* ── Actions ──────────────────────────────────────────────── */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2 border-t border-gray-100">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2 border-t border-ink/10">
         <ReanalyzeButton
           documentId={documentId}
           rawText={rawText}
@@ -377,9 +370,9 @@ export default function ReportContent({
         />
         <Link
           href="/dashboard"
-          className="inline-flex items-center justify-center gap-2 rounded-md border border-gray-200 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 transition"
+          className="inline-flex items-center justify-center gap-2 rounded-full border border-ink/15 px-4 py-2 text-sm font-medium text-ink/80 transition-colors hover:border-ink/30 hover:text-ink"
         >
-          Back to dashboard
+          Back to your papers
         </Link>
         {totalDismissed > 0 && (
           <button

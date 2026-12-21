@@ -33,7 +33,7 @@ export default function ReportError({ error, reset }: Props) {
             />
           </svg>
         </div>
-        <h1 className="font-serif text-xl text-brand-900">
+        <h1 className="font-sans tracking-tight text-xl text-ink">
           Something went wrong
         </h1>
         <p className="mt-2 text-sm text-gray-600 max-w-md mx-auto">

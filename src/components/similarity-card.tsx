@@ -56,21 +56,21 @@ const SEVERITY_STYLES: Record<
   high: {
     bg: "bg-amber-50",
     text: "text-amber-800",
-    label: "Address first",
+    label: "Fix this first",
     matterText:
       "This passage closely matches a public source. Please verify and add a citation if you used it.",
   },
   medium: {
     bg: "bg-sky-50",
     text: "text-sky-800",
-    label: "Worth reviewing",
+    label: "Worth a look",
     matterText:
       "This passage may be too close to a source. Consider rewriting in your own words.",
   },
   low: {
     bg: "bg-gray-100",
     text: "text-gray-600",
-    label: "Optional polish",
+    label: "If you have time",
     matterText:
       "This is a minor style inconsistency — review it to make sure it's your own writing.",
   },
@@ -141,7 +141,7 @@ export default function SimilarityCard({
 
               {/* Why we flagged this */}
               <div>
-                <h4 className="text-xs font-semibold uppercase tracking-wide text-gray-500">
+                <h4 className="text-[0.8rem] font-semibold text-gray-500">
                   Why we flagged this
                 </h4>
                 <p className="mt-1 text-sm text-gray-700 leading-relaxed">
@@ -152,7 +152,7 @@ export default function SimilarityCard({
               {/* Source link (for exact matches) */}
               {finding.sourceUrl && (
                 <div>
-                  <h4 className="text-xs font-semibold uppercase tracking-wide text-gray-500">
+                  <h4 className="text-[0.8rem] font-semibold text-gray-500">
                     Source found
                   </h4>
                   <a
@@ -181,7 +181,7 @@ export default function SimilarityCard({
 
               {/* Why this matters */}
               <div>
-                <h4 className="text-xs font-semibold uppercase tracking-wide text-gray-500">
+                <h4 className="text-[0.8rem] font-semibold text-gray-500">
                   Why this matters
                 </h4>
                 <p className="mt-1 text-sm text-gray-600 leading-relaxed">
@@ -192,7 +192,7 @@ export default function SimilarityCard({
               {/* Suggested fix */}
               {finding.suggestedFix && (
                 <div className="rounded-md bg-brand-50 border border-brand-100 p-3">
-                  <h4 className="text-xs font-semibold uppercase tracking-wide text-brand-700">
+                  <h4 className="text-[0.8rem] font-semibold text-brand-700">
                     Suggested fix
                   </h4>
                   <p className="mt-1 text-sm text-brand-800 leading-relaxed">

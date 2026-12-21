@@ -18,7 +18,7 @@ export default function PrivacyPage() {
           Back to home
         </Link>
 
-        <h1 className="font-serif text-3xl font-bold text-brand-900">
+        <h1 className="font-sans tracking-tight text-3xl font-bold text-ink">
           Privacy Policy
         </h1>
         <p className="mt-2 text-sm text-gray-500">
@@ -32,7 +32,7 @@ export default function PrivacyPage() {
         </p>
 
         <section className="mt-8">
-          <h2 className="font-serif text-xl font-bold text-brand-900">What we collect</h2>
+          <h2 className="font-sans tracking-tight text-xl font-bold text-ink">What we collect</h2>
           <ul className="mt-3 space-y-2 text-gray-700 leading-relaxed list-disc pl-5">
             <li>
               <span className="font-medium">Account information:</span> your email address and password.
@@ -50,10 +50,10 @@ export default function PrivacyPage() {
         </section>
 
         <section className="mt-8">
-          <h2 className="font-serif text-xl font-bold text-brand-900">How we use it</h2>
+          <h2 className="font-sans tracking-tight text-xl font-bold text-ink">How we use it</h2>
           <ul className="mt-3 space-y-2 text-gray-700 leading-relaxed list-disc pl-5">
             <li>
-              Your document text is sent to a third-party AI provider (currently MiMo) to generate
+              Your document text is sent to a third-party AI provider (currently Google Gemini) to generate
               the coaching feedback shown in your report. This includes the optional &ldquo;Check
               originality&rdquo; feature, which uses AI analysis of your text.
             </li>
@@ -69,7 +69,7 @@ export default function PrivacyPage() {
         </section>
 
         <section className="mt-8">
-          <h2 className="font-serif text-xl font-bold text-brand-900">Data storage</h2>
+          <h2 className="font-sans tracking-tight text-xl font-bold text-ink">Data storage</h2>
           <ul className="mt-3 space-y-2 text-gray-700 leading-relaxed list-disc pl-5">
             <li>
               Your documents and reports are stored in our database (Supabase) and are only
@@ -82,15 +82,15 @@ export default function PrivacyPage() {
         </section>
 
         <section className="mt-8">
-          <h2 className="font-serif text-xl font-bold text-brand-900">Third parties</h2>
+          <h2 className="font-sans tracking-tight text-xl font-bold text-ink">Third parties</h2>
           <ul className="mt-3 space-y-2 text-gray-700 leading-relaxed list-disc pl-5">
             <li>Supabase (authentication and database hosting)</li>
-            <li>MiMo (AI text analysis)</li>
+            <li>Google Gemini (AI text analysis)</li>
           </ul>
         </section>
 
         <section className="mt-8">
-          <h2 className="font-serif text-xl font-bold text-brand-900">Limits of this tool</h2>
+          <h2 className="font-sans tracking-tight text-xl font-bold text-ink">Limits of this tool</h2>
           <p className="mt-3 text-gray-700 leading-relaxed">
             This app is not affiliated with Turnitin or your school or university. Its checks are
             coaching aids, not official plagiarism or AI-detection results, and they may differ
@@ -99,7 +99,7 @@ export default function PrivacyPage() {
         </section>
 
         <section className="mt-8">
-          <h2 className="font-serif text-xl font-bold text-brand-900">Contact</h2>
+          <h2 className="font-sans tracking-tight text-xl font-bold text-ink">Contact</h2>
           <p className="mt-3 text-gray-700 leading-relaxed">
             This is an independent project, not a commercial service with a dedicated support
             team. Questions about your data:{" "}

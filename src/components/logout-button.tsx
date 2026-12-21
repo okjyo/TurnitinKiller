@@ -31,9 +31,9 @@ export default function LogoutButton() {
     <button
       onClick={handleLogout}
       disabled={loading}
-      className="rounded-md border border-gray-300 px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-50 transition disabled:opacity-50"
+      className="text-sm text-ink/50 transition-colors hover:text-ink disabled:opacity-50"
     >
-      {loading ? "Signing out..." : "Sign Out"}
+      {loading ? "Signing out…" : "Sign out"}
     </button>
   );
 }
